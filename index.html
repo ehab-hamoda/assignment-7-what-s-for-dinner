@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- ===== START: HEAD ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's For Dinner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff6900'/%3E%3Cstop offset='100%25' stop-color='%23fb2c36'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M21 17v12c0 2.8 1.8 4.8 4 5.3V47h3V34.3c2.2-.5 4-2.5 4-5.3V17h-2.5v9h-2v-9h-2v9h-2v-9H21zm18 0c-3.5 0-6 3.5-6 9v7h3.5V47H40V17h-1z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- ===== END: HEAD ===== -->
+
+<body>
+
+  <!-- ===== START: HEADER ===== -->
+  <header class="header bg-white py-3">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="logo d-flex justify-content-center align-items-center rounded-circle text-white fs-5 flex-shrink-0">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+          <h1 class="site-title fw-bold mb-0">What's For Dinner</h1>
+          <p class="site-subtitle mb-0">Your daily meal inspiration</p>
+        </div>
+      </div>
+
+      <div class="header-icons d-none d-lg-flex align-items-center gap-4 fs-5">
+        <i class="fa-solid fa-bookmark"></i>
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <i class="fa-solid fa-gear"></i>
+        <img src="images/avatar.jpg" alt="User avatar" class="avatar rounded-circle">
+      </div>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn bg-transparent border-0 p-1 d-lg-none" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars fs-4"></i>
+      </button>
+
+      <div id="mobileMenu" class="mobile-menu d-lg-none d-none w-100 pt-3">
+        <ul class="list-unstyled mb-0">
+          <li>
+            <button type="button" class="d-flex align-items-center gap-2 mobile-menu-item bg-transparent border-0 p-0 w-100">
+              <i class="fa-solid fa-bookmark"></i>
+              <span>Saved Recipes</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="d-flex align-items-center gap-2 mobile-menu-item bg-transparent border-0 p-0 w-100">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>Recent</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="d-flex align-items-center gap-2 mobile-menu-item bg-transparent border-0 p-0 w-100">
+              <i class="fa-solid fa-gear"></i>
+              <span>Settings</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="d-flex align-items-center gap-2 mobile-menu-item bg-transparent border-0 p-0 w-100 mb-0">
+              <img src="images/avatar.jpg" alt="Profile avatar" class="avatar rounded-circle">
+              <span>Profile</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <!-- ===== END: HEADER ===== -->
+
+  <!-- ===== START: MAIN MEAL CARD ===== -->
+  <main class="container py-4">
+    <div class="meal-card bg-white overflow-hidden row g-0 mb-4">
+
+      <!-- Image & Stats Side -->
+      <div class="col-lg-5 image-side position-relative">
+        <img id="mealImage" src="" alt="" class="meal-image w-100 h-100">
+
+        <div class="rating position-absolute bg-white rounded-pill px-3 py-2">
+          <i class="fa-solid fa-star text-warning me-1"></i>
+          <span id="mealRating" class="fw-bold"></span>
+          <span class="text-secondary small ms-1">(<span id="mealReviews"></span> reviews)</span>
+        </div>
+
+        <div class="stats position-absolute d-flex justify-content-around text-center p-4 rounded-4">
+          <div>
+            <i class="fa-solid fa-clock fs-4 prep-icon"></i>
+            <p class="text-secondary small mb-0">Prep Time</p>
+            <p class="fw-bold mb-0"><span id="prepTime"></span> min</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-fire-burner fs-4 text-danger"></i>
+            <p class="text-secondary small mb-0">Cook Time</p>
+            <p class="fw-bold mb-0"><span id="cookTime"></span> min</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-users fs-4 text-primary"></i>
+            <p class="text-secondary small mb-0">Servings</p>
+            <p class="fw-bold mb-0"><span id="servings"></span> people</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info & Tabs Side -->
+      <div class="col-lg-7 info-side d-flex flex-column">
+        <div class="d-flex gap-2 mb-3">
+          <span id="difficulty" class="tag rounded-pill small fw-medium tag-green"></span>
+          <span id="cuisine" class="tag rounded-pill small fw-medium tag-blue"></span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <h2 id="mealName" class="meal-name fw-bold"></h2>
+            <p id="mealDescription"></p>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="action-btn border-0 rounded-3" aria-label="Save"><i class="fa-solid fa-bookmark"></i></button>
+            <button type="button" class="action-btn border-0 rounded-3" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
+          </div>
+        </div>
+
+        <div id="timeWarning" class="time-warning d-flex align-items-center gap-3 p-3 mt-2 rounded-2">
+          <i class="fa-solid fa-triangle-exclamation fs-4"></i>
+          <div>
+            <p class="fw-bold mb-0">Extended Preparation Time</p>
+            <p class="small mb-0">This recipe requires more than 45 minutes to prepare. Plan accordingly!</p>
+          </div>
+        </div>
+
+        <div class="tabs d-flex flex-nowrap justify-content-between gap-2 mt-4 mb-3 pb-2">
+          <button type="button" class="tab-btn bg-transparent fw-semibold active" data-tab="ingredients"><i class="fa-solid fa-list-check me-1 me-sm-2"></i>Ingredients</button>
+          <button type="button" class="tab-btn bg-transparent fw-semibold" data-tab="instructions"><i class="fa-solid fa-book-open me-1 me-sm-2"></i>Instructions</button>
+          <button type="button" class="tab-btn bg-transparent fw-semibold" data-tab="nutrition"><i class="fa-solid fa-chart-pie me-1 me-sm-2"></i>Nutrition</button>
+          <button type="button" class="tab-btn bg-transparent fw-semibold" data-tab="tips"><i class="fa-solid fa-lightbulb me-1 me-sm-2"></i>Chef's Tips</button>
+        </div>
+
+        <div id="tabContent" class="flex-grow-1 overflow-y-auto overflow-x-hidden pe-1"></div>
+
+        <hr class="my-4">
+
+        <button type="button" id="anotherBtn" class="another-btn border-0 rounded-3 px-4 py-3 fw-semibold text-white align-self-start">
+          <i class="fa-solid fa-rotate me-2"></i>Try Another Recipe
+        </button>
+      </div>
+    </div>
+  </main>
+  <!-- ===== END: MAIN MEAL CARD ===== -->
+
+  <!-- ===== START: SCRIPTS ===== -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/meals.js"></script>
+  <script src="js/main.js"></script>
+  <!-- ===== END: SCRIPTS ===== -->
+
+</body>
+</html>
